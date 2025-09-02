@@ -2,14 +2,18 @@ using UnityEngine;
 
 public class Player : MonoBehaviour
 {
-    private static Player _instance;
-    public static Player instance => _instance ??= new Player();
+    public static Player instance;
     public Camera mainCam;
 
     // 添加刚体引用
     public Rigidbody2D rb;
 
     private Vector2 offsetMousePos;
+
+    void Awake()
+    {
+        if (instance == null) instance = this;
+    }
 
     void Update()
     {
@@ -34,7 +38,14 @@ public class Player : MonoBehaviour
     // 使用2D碰撞检测方法
     public void OnHandller(PolygonCollider2D a, Collider2D other)
     {
-        Debug.Log("似了");
+        if (other.CompareTag("Wall"))
+        {
+            Debug.Log("似了");
+        }
+        else if (other.CompareTag("End"))
+        {
+            Debug.Log("过关了");
+        }
 
         // 这里可以添加更多碰撞处理逻辑
         // 例如：游戏结束、生命值减少等
