@@ -1,12 +1,12 @@
 ﻿# Unity3D 生成的文件和文件夹
-[Ll]ibrary/
-[Tt]emp/
-[Oo]bj/
-[Bb]uild/
-[Bb]uilds/
-[Ll]ogs/
-[Uu]serSettings/
-[Mm]emoryCaptures/
+WallDie/[Ll]ibrary/
+WallDie/[Tt]emp/
+WallDie/[Oo]bj/
+WallDie/[Bb]uild/
+WallDie/[Bb]uilds/
+WallDie/[Ll]ogs/
+WallDie/[Uu]serSettings/
+WallDie/[Mm]emoryCaptures/
 /ignore.conf
 *.private
 *.private.meta
