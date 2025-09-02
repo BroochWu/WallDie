@@ -14,4 +14,6 @@ public class Dungeon : MonoBehaviour
         //设定初始出生点的位置
         Player.instance.transform.position = pointStart.position;
     }
+
+
 }
