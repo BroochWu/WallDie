@@ -4,10 +4,12 @@ public class DungeonLoad : MonoBehaviour
 {
     public static DungeonLoad instance;
     public Transform dungeonContainer;
+    public GameObject objWin;
 
     void Awake()
     {
         instance ??= this;
+        objWin.SetActive(false);
     }
 
     void Start()
@@ -29,6 +31,12 @@ public class DungeonLoad : MonoBehaviour
     {
         Player.instance.canMove = false;
         InitDungeon();
+    }
+
+    public void Win()
+    { 
+        objWin.SetActive(true);
+
     }
 
 }
