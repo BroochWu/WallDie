@@ -15,7 +15,6 @@ public class Player : MonoBehaviour
     void Awake()
     {
         if (instance == null) instance = this;
-        canMove = true;
     }
 
     void Update()
@@ -48,7 +47,8 @@ public class Player : MonoBehaviour
         if (other.CompareTag("Wall"))
         {
             Debug.Log("似了");
-            StartCoroutine(Die());
+            DungeonLoad.instance.ResetDungeon();
+            // StartCoroutine(Die());
         }
         else if (other.CompareTag("End"))
         {
@@ -59,14 +59,14 @@ public class Player : MonoBehaviour
         // 例如：游戏结束、生命值减少等
     }
 
-    IEnumerator Die()
-    {
-        Debug.Log("死亡中");
-        canMove = false;
-        DungeonLoad.instance.ResetDungeon();
-        yield return new WaitForSeconds(2);
-        canMove = true;
-        Debug.Log("死完了");
-    }
+    // IEnumerator Die()
+    // {
+    //     Debug.Log("死亡中");
+    //     canMove = false;
+    //     DungeonLoad.instance.ResetDungeon();
+    //     yield return new WaitForSeconds(2);
+    //     canMove = true;
+    //     Debug.Log("死完了");
+    // }
 
 }
